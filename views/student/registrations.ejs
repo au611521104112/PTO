@@ -1,0 +1,21 @@
+<h2 class="h2">My Registrations</h2>
+<table class="table">
+  <thead><tr><th>Event</th><th>Status</th><th>Fee</th><th>Action</th></tr></thead>
+  <tbody>
+    <% regs.forEach(r => { %>
+      <tr class="fade-in">
+        <td><%= r.eventName %></td>
+        <td><%= r.status %></td>
+        <td>₹<%= r.fee %></td>
+        <td>
+          <% if (r.fee > 0 && r.status !== 'paid') { %>
+            <form method="post" action="/student/payments/mock">
+              <input type="hidden" name="registrationId" value="<%= r.id %>">
+              <button class="btn-sm">Pay (Mock)</button>
+            </form>
+          <% } else { %>—<% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

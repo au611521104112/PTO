@@ -1,0 +1,13 @@
+<h2 class="h2">Available Events</h2>
+<div class="grid">
+  <% events.forEach(e => { %>
+    <div class="card lift fade-in">
+      <h3><%= e.name %></h3>
+      <p><strong>Type:</strong> <%= e.type %> • <strong>College:</strong> <%= e.collegeName %></p>
+      <p><strong>Fee:</strong> ₹<%= e.fee %></p>
+      <form method="post" action="/student/events/<%= e.id %>/register">
+        <button class="btn">Register</button>
+      </form>
+    </div>
+  <% }) %>
+</div>

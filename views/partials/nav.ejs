@@ -1,0 +1,22 @@
+<nav class="nav glass">
+  <a class="brand" href="/">Intercollege</a>
+  <div class="links">
+    <% if (!user) { %>
+      <a href="/auth/login">Login</a>
+      <a class="btn" href="/auth/register">Student Register</a>
+    <% } else { %>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin">Admin</a>
+      <% } %>
+      <% if (user.role === 'teacher') { %>
+        <a href="/teacher">Teacher</a>
+      <% } %>
+      <% if (user.role === 'student') { %>
+        <a href="/student">Student</a>
+      <% } %>
+      <form method="post" action="/auth/logout" class="inline">
+        <button class="btn-outline">Logout</button>
+      </form>
+    <% } %>
+  </div>
+</nav>

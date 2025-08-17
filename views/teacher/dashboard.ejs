@@ -1,0 +1,11 @@
+<h2 class="h2">Teacher Dashboard</h2>
+<p>Select an event to manage attendance and winners.</p>
+<ul class="list">
+  <% events.forEach(e => { %>
+    <li class="list-item">
+      <strong><%= e.name %></strong>
+      <a class="btn-sm" href="/teacher/events/<%= e.id %>/attendance">Attendance</a>
+      <a class="btn-sm" href="/teacher/events/<%= e.id %>/winners">Winners</a>
+    </li>
+  <% }) %>
+</ul>
